@@ -34,5 +34,8 @@ target/
 .idea/
 *.iml
 
+### Local database exports (may contain user data and password hashes) ###
+/database/
+
 ### Mac OS ###
 .DS_Store

@@ -46,6 +46,16 @@ $env:SERVER_PORT="8090"
 
 La API estará en `http://localhost:<SERVER_PORT>` (por defecto, `8080`).
 
+## Exportar la base de datos
+
+En Windows, ejecuta el script desde PowerShell:
+
+```powershell
+.\scripts\export-database.ps1
+```
+
+El script solicita la contraseña de PostgreSQL de forma interactiva y guarda un respaldo SQL en `database/`. Los respaldos locales están excluidos de Git porque contienen registros de usuarios y hashes de contraseñas; no los publiques en el repositorio.
+
 ## Usuarios iniciales
 
 La aplicación crea automáticamente los roles `ADMIN` y `USER`, además del administrador:
