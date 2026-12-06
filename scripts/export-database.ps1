@@ -2,7 +2,7 @@ $ErrorActionPreference = "Stop"
 
 $postgresRoot = "C:\Program Files\PostgreSQL"
 $pgDump = Get-ChildItem -Path $postgresRoot -Directory -ErrorAction SilentlyContinue |
-    Sort-Object { [version]($_.Name -replace '[^0-9.]', '') } -Descending |
+    Sort-Object { [int]($_.Name -replace '[^0-9]', '') } -Descending |
     ForEach-Object {
         $candidate = Join-Path $_.FullName "bin\pg_dump.exe"
         if (Test-Path $candidate) { $candidate }
