@@ -1,0 +1,77 @@
+{
+  "info": {
+    "name": "Biblioteca Universitaria API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {"key": "baseUrl", "value": "http://localhost:8080"},
+    {"key": "token", "value": ""}
+  ],
+  "item": [
+    {
+      "name": "Login administrador",
+      "request": {
+        "method": "POST",
+        "header": [{"key": "Content-Type", "value": "application/json"}],
+        "body": {"mode": "raw", "raw": "{\n  \"email\": \"admin@biblioteca.edu\",\n  \"password\": \"Admin123!\"\n}"},
+        "url": "{{baseUrl}}/api/auth/login"
+      }
+    },
+    {
+      "name": "Registrar usuario",
+      "request": {
+        "method": "POST",
+        "header": [{"key": "Content-Type", "value": "application/json"}],
+        "body": {"mode": "raw", "raw": "{\n  \"nombre\": \"Estudiante IDAT\",\n  \"email\": \"estudiante@idat.edu.pe\",\n  \"password\": \"Usuario123!\"\n}"},
+        "url": "{{baseUrl}}/api/auth/register"
+      }
+    },
+    {
+      "name": "Crear libro",
+      "request": {
+        "method": "POST",
+        "header": [
+          {"key": "Content-Type", "value": "application/json"},
+          {"key": "Authorization", "value": "Bearer {{token}}"}
+        ],
+        "body": {"mode": "raw", "raw": "{\n  \"titulo\": \"Clean Code\",\n  \"autor\": \"Robert C. Martin\",\n  \"isbn\": \"9780132350884\",\n  \"stock\": 3\n}"},
+        "url": "{{baseUrl}}/api/libros"
+      }
+    },
+    {
+      "name": "Listar libros",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/libros"
+      }
+    },
+    {
+      "name": "Registrar préstamo",
+      "request": {
+        "method": "POST",
+        "header": [
+          {"key": "Content-Type", "value": "application/json"},
+          {"key": "Authorization", "value": "Bearer {{token}}"}
+        ],
+        "body": {"mode": "raw", "raw": "{\n  \"usuarioId\": 2,\n  \"libroId\": 1,\n  \"fechaDevolucionEsperada\": \"2027-01-15T18:00:00\"\n}"},
+        "url": "{{baseUrl}}/api/prestamos"
+      }
+    },
+    {
+      "name": "Mi historial",
+      "request": {
+        "method": "GET",
+        "header": [{"key": "Authorization", "value": "Bearer {{token}}"}],
+        "url": "{{baseUrl}}/api/prestamos/mios"
+      }
+    },
+    {
+      "name": "Devolver préstamo",
+      "request": {
+        "method": "PUT",
+        "header": [{"key": "Authorization", "value": "Bearer {{token}}"}],
+        "url": "{{baseUrl}}/api/prestamos/1/devolver"
+      }
+    }
+  ]
+}
