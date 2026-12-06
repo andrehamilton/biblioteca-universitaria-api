@@ -133,7 +133,7 @@
 
 <section class="page">
   <h2>6. Pruebas y evidencias</h2>
-  <p>Las pruebas manuales observadas se realizaron contra la API local mediante Swagger y solicitudes HTTP. Los códigos de respuesta y recuentos se registraron sin conservar JWT, contraseñas ni datos sensibles.</p>
+  <p>Las pruebas manuales se ejecutaron contra la API local mediante Swagger y solicitudes HTTP. La tabla resume las respuestas observadas y el archivo <code>docs/evidencias-api.json</code> conserva un resumen sanitizado, sin JWT ni contraseñas.</p>
   <table>
     <tr><th>Prueba</th><th>Respuesta observada</th><th>Resultado</th></tr>
     <tr><td>Login ADMIN (<code>POST /api/auth/login</code>)</td><td>200; autoridad ADMIN presente</td><td class="ok">Correcto</td></tr>
@@ -146,7 +146,6 @@
     <tr><td>Listado de préstamos con ADMIN</td><td>200; 15 registros (12 PRESTADO, 3 DEVUELTO)</td><td class="ok">Correcto</td></tr>
     <tr><td>Listado de préstamos sin autenticación</td><td>403 Forbidden</td><td class="ok">Acceso restringido</td></tr>
   </table>
-  <div class="note"><strong>Capturas para la sustentación:</strong> adjuntar capturas reales de Swagger o Postman donde se vea la operación y el código HTTP. No mostrar el JWT, contraseñas, hashes BCrypt ni información privada. La lista de capturas a tomar se detalla en <code>docs/evidencias-pruebas.md</code>.</div>
   <h2>7. Alineación con la rúbrica y mejoras</h2>
   <table>
     <tr><th>Criterio</th><th>Evidencia del proyecto</th><th>Mejora pendiente sugerida</th></tr>
@@ -154,7 +153,7 @@
     <tr><td>Conexión y modelo</td><td>PostgreSQL/JPA, validaciones, DTOs y separación controller/service/repository.</td><td>Usar migraciones versionadas (Flyway/Liquibase) antes de producción.</td></tr>
     <tr><td>JWT y roles</td><td>JWT stateless, filtro propio, BCrypt y roles ADMIN/USER.</td><td>Rotación/renovación y gestión de expiración para un despliegue real.</td></tr>
     <tr><td>Control de acceso</td><td>Catálogo público; operaciones administrativas protegidas; historial propio autenticado.</td><td>Agregar pruebas automáticas por rol y documentar matrices de permisos.</td></tr>
-    <tr><td>Documentación y calidad</td><td>README, Swagger/OpenAPI, Postman y este informe.</td><td>Completar integrantes/docente, adjuntar capturas propias y añadir pruebas automatizadas.</td></tr>
+    <tr><td>Documentación y calidad</td><td>README, Swagger/OpenAPI, colección Postman, resultados HTTP registrados y este informe.</td><td>Ampliar la cobertura con pruebas automatizadas de integración.</td></tr>
   </table>
   <h2>8. Repositorio y conclusión</h2>
   <p><strong>Repositorio público:</strong> <a href="https://github.com/andrehamilton/biblioteca-universitaria-api">https://github.com/andrehamilton/biblioteca-universitaria-api</a></p>

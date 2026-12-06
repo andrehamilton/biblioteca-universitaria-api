@@ -68,10 +68,9 @@
     <text class="meta" x="20" y="132">Usuario N — M Rol</text>
   </g>
   <path class="line" d="M325 250 L455 220" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
-  <text class="label" x="350" y="214">N : M</text>
+  <text class="label" x="350" y="214">1 : N</text>
   <path class="line" d="M705 220 L855 245" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
-  <text class="label" x="770" y="211">M : N</text>
-  <path class="line" d="M190 405 L190 470"/>
+  <text class="label" x="770" y="211">1 : N</text>
   <path class="line" d="M190 405 C260 440 365 470 455 500"/>
   <text class="label" x="230" y="453">1 : N</text>
   <path class="line" d="M325 555 L455 555"/>
