@@ -1,0 +1,43 @@
+﻿{
+    "fecha":  "2026-12-06 14:15:05 -05:00",
+    "baseUrl":  "http://localhost:8090",
+    "nota":  "Consultas HTTP ejecutadas contra la API local; token, contrasena y datos personales omitidos.",
+    "pruebas":  [
+                    {
+                        "endpoint":  "POST /api/auth/login",
+                        "httpStatus":  200,
+                        "rol":  "ADMIN",
+                        "token":  "omitido"
+                    },
+                    {
+                        "endpoint":  "GET /api/libros",
+                        "httpStatus":  200,
+                        "cantidad":  16
+                    },
+                    {
+                        "endpoint":  "GET /api/usuarios",
+                        "httpStatus":  200,
+                        "cantidad":  15
+                    },
+                    {
+                        "endpoint":  "GET /api/prestamos",
+                        "httpStatus":  200,
+                        "cantidad":  15,
+                        "estados":  [
+                                        {
+                                            "estado":  "PRESTADO",
+                                            "cantidad":  12
+                                        },
+                                        {
+                                            "estado":  "DEVUELTO",
+                                            "cantidad":  3
+                                        }
+                                    ]
+                    },
+                    {
+                        "endpoint":  "GET /api/prestamos sin token",
+                        "httpStatus":  403,
+                        "resultado":  "acceso protegido"
+                    }
+                ]
+}

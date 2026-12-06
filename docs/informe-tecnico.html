@@ -138,12 +138,13 @@
     <tr><th>Prueba</th><th>Respuesta observada</th><th>Resultado</th></tr>
     <tr><td>Login ADMIN (<code>POST /api/auth/login</code>)</td><td>200; autoridad ADMIN presente</td><td class="ok">Correcto</td></tr>
     <tr><td>POST de libro sin permiso válido</td><td>403 Forbidden</td><td class="ok">Acceso restringido</td></tr>
-    <tr><td>Listado público de libros</td><td>200; 11 libros de demostración</td><td class="ok">Correcto</td></tr>
+    <tr><td>Listado público de libros</td><td>200; 16 libros de demostración</td><td class="ok">Correcto</td></tr>
     <tr><td>Listado administrativo de usuarios</td><td>200; 15 usuarios (1 administrador, 14 estudiantes)</td><td class="ok">Correcto</td></tr>
     <tr><td>Alta de libro con ADMIN</td><td>201 Created</td><td class="ok">Persistido</td></tr>
     <tr><td>Registro de estudiante</td><td>201 Created</td><td class="ok">Correcto</td></tr>
     <tr><td>Alta de préstamo</td><td>201 Created; estado PRESTADO</td><td class="ok">Stock actualizado</td></tr>
     <tr><td>Listado de préstamos con ADMIN</td><td>200; 15 registros (12 PRESTADO, 3 DEVUELTO)</td><td class="ok">Correcto</td></tr>
+    <tr><td>Listado de préstamos sin autenticación</td><td>403 Forbidden</td><td class="ok">Acceso restringido</td></tr>
   </table>
   <div class="note"><strong>Capturas para la sustentación:</strong> adjuntar capturas reales de Swagger o Postman donde se vea la operación y el código HTTP. No mostrar el JWT, contraseñas, hashes BCrypt ni información privada. La lista de capturas a tomar se detalla en <code>docs/evidencias-pruebas.md</code>.</div>
   <h2>7. Alineación con la rúbrica y mejoras</h2>
@@ -157,7 +158,6 @@
   </table>
   <h2>8. Repositorio y conclusión</h2>
   <p><strong>Repositorio público:</strong> <a href="https://github.com/andrehamilton/biblioteca-universitaria-api">https://github.com/andrehamilton/biblioteca-universitaria-api</a></p>
-  <p>Para entregar, completar la portada, adjuntar capturas propias y verificar el acceso docente al repositorio.</p>
 </section>
 </body>
 </html>

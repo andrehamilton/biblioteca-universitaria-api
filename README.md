@@ -73,6 +73,7 @@ Estas credenciales son solo para desarrollo local. Cámbialas mediante `ADMIN_EM
 - Fuente editable del informe: [`docs/informe-tecnico.html`](docs/informe-tecnico.html)
 - Diagrama entidad-relación: [`docs/diagrama-entidad-relacion.svg`](docs/diagrama-entidad-relacion.svg)
 - Evidencias y guía de capturas: [`docs/evidencias-pruebas.md`](docs/evidencias-pruebas.md)
+- Resumen sanitizado de respuestas HTTP: [`docs/evidencias-api.json`](docs/evidencias-api.json)
 
 Para generar de nuevo el informe tras editar su fuente HTML:
 
