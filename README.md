@@ -69,6 +69,24 @@ Estas credenciales son solo para desarrollo local. Cámbialas mediante `ADMIN_EM
 
 - Swagger UI: `http://localhost:8080/swagger-ui.html`
 - Especificación OpenAPI: `http://localhost:8080/api-docs`
+- Informe técnico PDF: [`docs/INFORME-TECNICO-Biblioteca-Universitaria.pdf`](docs/INFORME-TECNICO-Biblioteca-Universitaria.pdf)
+- Fuente editable del informe: [`docs/informe-tecnico.html`](docs/informe-tecnico.html)
+- Diagrama entidad-relación: [`docs/diagrama-entidad-relacion.svg`](docs/diagrama-entidad-relacion.svg)
+- Evidencias y guía de capturas: [`docs/evidencias-pruebas.md`](docs/evidencias-pruebas.md)
+
+Para generar de nuevo el informe tras editar su fuente HTML:
+
+```powershell
+.\scripts\generar-informe.ps1
+```
+
+Para guardar un resumen sanitizado de las pruebas HTTP en `docs/evidencias-api.json`, inicia primero la aplicación y ejecuta:
+
+```powershell
+.\scripts\capturar-evidencias-api.ps1 -BaseUrl "http://localhost:8090"
+```
+
+El script solicita la contraseña de administrador de forma interactiva y no guarda el JWT ni la contraseña.
 
 ## Endpoints principales
 

@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1180" height="700" viewBox="0 0 1180 700" role="img" aria-labelledby="title description">
+  <title id="title">Diagrama entidad-relación de Biblioteca Universitaria</title>
+  <desc id="description">Usuario tiene muchos préstamos, Libro tiene muchos préstamos y Usuario se relaciona muchos a muchos con Rol mediante Usuario_Roles.</desc>
+  <defs>
+    <style>
+      .bg{fill:#f4f7fb}.card{fill:#fff;stroke:#1d4ed8;stroke-width:2;rx:14}
+      .join{fill:#eff6ff;stroke:#2563eb;stroke-width:2;rx:12}
+      .title{font:700 19px Arial,sans-serif;fill:#12315b}
+      .field{font:15px Arial,sans-serif;fill:#24364b}
+      .meta{font:13px Arial,sans-serif;fill:#4b6178}
+      .line{stroke:#334e68;stroke-width:2.5;fill:none}
+      .label{font:700 14px Arial,sans-serif;fill:#263b53}
+      .heading{font:700 27px Arial,sans-serif;fill:#102a43}
+      .sub{font:15px Arial,sans-serif;fill:#52667c}
+      .pk{font-weight:700;fill:#0f766e}
+      .fk{fill:#7c3aed}
+    </style>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#334e68"/>
+    </marker>
+  </defs>
+  <rect class="bg" width="1180" height="700"/>
+  <text x="54" y="58" class="heading">Biblioteca Universitaria — Modelo de datos</text>
+  <text x="54" y="86" class="sub">Esquema relacional implementado con PostgreSQL, JPA y Hibernate</text>
+
+  <g transform="translate(55 155)">
+    <rect class="card" width="270" height="250"/>
+    <text class="title" x="20" y="34">USUARIOS</text>
+    <text class="field pk" x="20" y="72">PK  id</text>
+    <text class="field" x="20" y="104">nombre</text>
+    <text class="field" x="20" y="136">email (único)</text>
+    <text class="field" x="20" y="168">password (BCrypt)</text>
+    <text class="field" x="20" y="200">activo</text>
+  </g>
+  <g transform="translate(455 155)">
+    <rect class="join" width="250" height="145"/>
+    <text class="title" x="20" y="34">USUARIO_ROLES</text>
+    <text class="field fk" x="20" y="72">PK/FK usuario_id</text>
+    <text class="field fk" x="20" y="104">PK/FK rol_id</text>
+  </g>
+  <g transform="translate(855 155)">
+    <rect class="card" width="270" height="190"/>
+    <text class="title" x="20" y="34">ROLES</text>
+    <text class="field pk" x="20" y="76">PK  id</text>
+    <text class="field" x="20" y="110">nombre (ADMIN / USER)</text>
+  </g>
+  <g transform="translate(55 470)">
+    <rect class="card" width="270" height="175"/>
+    <text class="title" x="20" y="34">LIBROS</text>
+    <text class="field pk" x="20" y="72">PK  id</text>
+    <text class="field" x="20" y="104">titulo, autor</text>
+    <text class="field" x="20" y="136">isbn (único), stock</text>
+  </g>
+  <g transform="translate(455 420)">
+    <rect class="card" width="300" height="245"/>
+    <text class="title" x="20" y="34">PRESTAMOS</text>
+    <text class="field pk" x="20" y="72">PK  id</text>
+    <text class="field fk" x="20" y="104">FK  usuario_id</text>
+    <text class="field fk" x="20" y="136">FK  libro_id</text>
+    <text class="field" x="20" y="168">fecha_prestamo</text>
+    <text class="field" x="20" y="200">fecha esperada / real, estado</text>
+  </g>
+  <g transform="translate(855 470)">
+    <rect class="join" width="270" height="175"/>
+    <text class="title" x="20" y="34">REGLAS DE RELACIÓN</text>
+    <text class="meta" x="20" y="72">Usuario 1 — N Préstamo</text>
+    <text class="meta" x="20" y="102">Libro 1 — N Préstamo</text>
+    <text class="meta" x="20" y="132">Usuario N — M Rol</text>
+  </g>
+  <path class="line" d="M325 250 L455 220" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+  <text class="label" x="350" y="214">N : M</text>
+  <path class="line" d="M705 220 L855 245" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+  <text class="label" x="770" y="211">M : N</text>
+  <path class="line" d="M190 405 L190 470"/>
+  <path class="line" d="M190 405 C260 440 365 470 455 500"/>
+  <text class="label" x="230" y="453">1 : N</text>
+  <path class="line" d="M325 555 L455 555"/>
+  <text class="label" x="370" y="543">1 : N</text>
+  <path class="line" d="M755 545 L855 545" stroke-dasharray="7 7"/>
+  <text class="meta" x="785" y="532">integridad</text>
+</svg>
